@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colegio Darío Arrieta Yépez – San Juan Nepomuceno, Bolívar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --verde:   #1a6b3a;
+      --verde-oscuro: #0d4424;
+      --verde-claro:  #2e8b57;
+      --amarillo: #f5a623;
+      --amarillo-claro: #ffd166;
+      --blanco:  #fafafa;
+      --gris-claro: #f0f4f2;
+      --gris-texto: #4a5568;
+      --negro:   #1a202c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--negro);
+      background: var(--blanco);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+    /* ── NAVBAR ─────────────────────────────────────── */
+    .navbar {
+      background: rgba(255,255,255,0.97) !important;
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--amarillo);
+      padding: 0.6rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+      transition: all .3s;
+    }
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      background: var(--verde);
+      clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--amarillo);
+      font-weight: 900;
+      position: relative;
+    }
+    .brand-logo::after {
+      content: '';
+      width: 30px;
+      height: 30px;
+      background: var(--amarillo);
+      clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+      position: absolute;
+      top: 12px;
+    }
+    .brand-text-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--verde-oscuro);
+      line-height: 1.1;
+    }
+    .brand-text-sub {
+      font-size: 0.7rem;
+      color: var(--gris-texto);
+      font-weight: 400;
+    }
+    .nav-link {
+      font-weight: 500;
+      font-size: 0.85rem;
+      letter-spacing: .03em;
+      color: var(--gris-texto) !important;
+      padding: 0.5rem 0.9rem !important;
+      border-radius: 6px;
+      transition: all .2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--verde) !important;
+      background: rgba(26,107,58,.08);
+    }
+    .nav-cta {
+      background: var(--verde) !important;
+      color: #fff !important;
+      border-radius: 20px !important;
+      padding: 0.45rem 1.2rem !important;
+    }
+    .nav-cta:hover { background: var(--verde-claro) !important; }
+
+    /* ── HERO ────────────────────────────────────────── */
+    #inicio {
+      min-height: 92vh;
+      background: linear-gradient(135deg, var(--verde-oscuro) 0%, var(--verde) 55%, #2fa360 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #inicio::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    /* decorative circles */
+    #inicio::after {
+      content: '';
+      position: absolute;
+      right: -120px;
+      top: -120px;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: rgba(245,166,35,.12);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--amarillo);
+      color: var(--verde-oscuro);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 1.2rem;
+    }
+    .hero-title {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .hero-title span { color: var(--amarillo-claro); }
+    .hero-subtitle {
+      color: rgba(255,255,255,.82);
+      font-size: 1.05rem;
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--amarillo-claro);
+    }
+    .stat-label { font-size: .75rem; color: rgba(255,255,255,.7); }
+    .btn-hero-primary {
+      background: var(--amarillo);
+      color: var(--verde-oscuro);
+      font-weight: 700;
+      border: none;
+      padding: .75rem 2rem;
+      border-radius: 30px;
+      font-size: .9rem;
+      transition: all .2s;
+    }
+    .btn-hero-primary:hover {
+      background: var(--amarillo-claro);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(245,166,35,.4);
+    }
+    .btn-hero-outline {
+      background: transparent;
+      color: #fff;
+      font-weight: 600;
+      border: 2px solid rgba(255,255,255,.5);
+      padding: .75rem 1.8rem;
+      border-radius: 30px;
+      font-size: .9rem;
+      transition: all .2s;
+    }
+    .btn-hero-outline:hover {
+      border-color: #fff;
+      background: rgba(255,255,255,.1);
+    }
+    /* hero illustration */
+    .hero-illustration {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-card-float {
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 20px;
+      padding: 2.5rem;
+      text-align: center;
+      color: #fff;
+      max-width: 340px;
+      animation: floatCard 4s ease-in-out infinite;
+    }
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .shield-icon {
+      width: 90px;
+      height: 90px;
+      background: var(--amarillo);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 2rem;
+      color: var(--verde-oscuro);
+    }
+    .values-pills { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: 1rem; }
+    .value-pill {
+      background: rgba(245,166,35,.25);
+      border: 1px solid rgba(245,166,35,.5);
+      color: var(--amarillo-claro);
+      font-size: .72rem;
+      font-weight: 600;
+      padding: 3px 12px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    /* ── SECTION BASE ───────────────────────────────── */
+    section { padding: 80px 0; }
+    .section-label {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--verde);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: .6rem;
+    }
+    .section-label::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: var(--amarillo);
+      display: inline-block;
+    }
+    .section-title {
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 800;
+      color: var(--negro);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .section-title span { color: var(--verde); }
+
+    /* ── MISION / VISION ───────────────────────────── */
+    #mision-vision { background: var(--gris-claro); }
+    .mv-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2.2rem;
+      height: 100%;
+      border-top: 4px solid transparent;
+      box-shadow: 0 4px 20px rgba(0,0,0,.05);
+      transition: transform .3s, box-shadow .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .mv-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(0,0,0,.1);
+    }
+    .mv-card.mision { border-top-color: var(--verde); }
+    .mv-card.vision  { border-top-color: var(--amarillo); }
+    .mv-card.valores { border-top-color: #3b82f6; }
+    .mv-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+    }
+    .mv-card.mision  .mv-icon { background: rgba(26,107,58,.1);  color: var(--verde); }
+    .mv-card.vision  .mv-icon { background: rgba(245,166,35,.1); color: var(--amarillo); }
+    .mv-card.valores .mv-icon { background: rgba(59,130,246,.1); color: #3b82f6; }
+    .mv-card h4 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: .75rem;
+      color: var(--negro);
+    }
+    .mv-card p {
+      color: var(--gris-texto);
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+    .valores-list { list-style: none; padding: 0; }
+    .valores-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+      color: var(--gris-texto);
+      font-size: .9rem;
+    }
+    .valores-list li::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--verde);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── OFERTA EDUCATIVA ───────────────────────────── */
+    #oferta { background: #fff; }
+    .nivel-card {
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,.07);
+      transition: transform .3s;
+      height: 100%;
+    }
+    .nivel-card:hover { transform: translateY(-6px); }
+    .nivel-header {
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .nivel-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: #fff;
+    }
+    .nivel-header h5 { color: #fff; font-size: 1rem; margin: 0; }
+    .nivel-header small { color: rgba(255,255,255,.8); font-size: .75rem; }
+    .nivel-body { background: #fff; padding: 1.2rem 1.5rem; }
+    .nivel-body ul { list-style: none; padding: 0; margin: 0; }
+    .nivel-body ul li {
+      padding: 5px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: .85rem;
+      color: var(--gris-texto);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nivel-body ul li:last-child { border-bottom: none; }
+    .nivel-body ul li i { color: var(--verde); font-size: .7rem; }
+    .bg-preescolar  { background: linear-gradient(135deg, #e91e8c, #c2185b); }
+    .bg-primaria    { background: linear-gradient(135deg, #1976d2, #1565c0); }
+    .bg-secundaria  { background: linear-gradient(135deg, var(--verde), var(--verde-oscuro)); }
+    .bg-media       { background: linear-gradient(135deg, #f57c00, #e65100); }
+
+    /* ── PROYECTOS ──────────────────────────────────── */
+    #proyectos { background: var(--gris-claro); }
+    .proyecto-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.5rem;
+      height: 100%;
+      box-shadow: 0 2px 12px rgba(0,0,0,.05);
+      transition: all .3s;
+      border-left: 4px solid transparent;
+    }
+    .proyecto-card:hover {
+      box-shadow: 0 8px 28px rgba(0,0,0,.1);
+      transform: translateY(-4px);
+    }
+    .proyecto-card:nth-child(1) { border-left-color: var(--verde); }
+    .proyecto-card:nth-child(2) { border-left-color: var(--amarillo); }
+    .proyecto-card:nth-child(3) { border-left-color: #3b82f6; }
+    .proyecto-card:nth-child(4) { border-left-color: #ef4444; }
+    .proyecto-card:nth-child(5) { border-left-color: #8b5cf6; }
+    .proyecto-card:nth-child(6) { border-left-color: #ec4899; }
+    .proyecto-card:nth-child(7) { border-left-color: #14b8a6; }
+    .proyecto-card:nth-child(8) { border-left-color: #f97316; }
+    .proyecto-icon { font-size: 1.8rem; margin-bottom: .75rem; }
+    .proyecto-card h5 {
+      font-size: .95rem;
+      font-weight: 700;
+      margin-bottom: .5rem;
+      color: var(--negro);
+    }
+    .proyecto-card p { font-size: .82rem; color: var(--gris-texto); line-height: 1.6; margin: 0; }
+
+    /* ── CONVIVENCIA ────────────────────────────────── */
+    #convivencia { background: var(--verde-oscuro); }
+    .conv-title {
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+    .conv-title span { color: var(--amarillo-claro); }
+    .conv-lead { color: rgba(255,255,255,.8); font-size: .95rem; line-height: 1.7; margin-bottom: 2rem; }
+    .conv-card {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 16px;
+      padding: 1.5rem;
+      height: 100%;
+      transition: background .3s;
+    }
+    .conv-card:hover { background: rgba(255,255,255,.14); }
+    .conv-card-icon { font-size: 1.6rem; margin-bottom: .8rem; color: var(--amarillo-claro); }
+    .conv-card h5 { font-size: .95rem; font-weight: 700; color: #fff; margin-bottom: .5rem; }
+    .conv-card p  { font-size: .82rem; color: rgba(255,255,255,.7); line-height: 1.6; margin: 0; }
+    .falta-badge {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 12px;
+      margin-top: .5rem;
+    }
+    .falta-leve    { background: rgba(34,197,94,.2);  color: #4ade80; }
+    .falta-grave   { background: rgba(234,179,8,.2);  color: #fde047; }
+    .falta-gravisima { background: rgba(239,68,68,.2); color: #f87171; }
+
+    /* ── EVALUACIÓN ─────────────────────────────────── */
+    #evaluacion { background: #fff; }
+    .escala-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      margin-bottom: .75rem;
+      border: 1px solid #e8e8e8;
+      transition: box-shadow .2s;
+    }
+    .escala-item:hover { box-shadow: 0 4px 14px rgba(0,0,0,.07); }
+    .escala-bullet {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .escala-item h6 { margin: 0; font-size: .9rem; font-weight: 700; }
+    .escala-item p  { margin: 0; font-size: .8rem; color: var(--gris-texto); }
+    .escala-rango {
+      margin-left: auto;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .superior { border-left: 4px solid #22c55e; }
+    .superior .escala-bullet { background: #22c55e; }
+    .superior .escala-rango  { color: #22c55e; }
+    .alto     { border-left: 4px solid #3b82f6; }
+    .alto .escala-bullet     { background: #3b82f6; }
+    .alto .escala-rango      { color: #3b82f6; }
+    .basico   { border-left: 4px solid var(--amarillo); }
+    .basico .escala-bullet   { background: var(--amarillo); }
+    .basico .escala-rango    { color: var(--amarillo); }
+    .bajo     { border-left: 4px solid #ef4444; }
+    .bajo .escala-bullet     { background: #ef4444; }
+    .bajo .escala-rango      { color: #ef4444; }
+    .period-box {
+      background: var(--gris-claro);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .period-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--verde);
+    }
+    .period-label { font-size: .8rem; color: var(--gris-texto); }
+
+    /* ── GOBIERNO ESCOLAR ───────────────────────────── */
+    #gobierno { background: var(--gris-claro); }
+    .gov-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.5rem;
+      height: 100%;
+      box-shadow: 0 2px 12px rgba(0,0,0,.05);
+      transition: transform .3s;
+      text-align: center;
+    }
+    .gov-card:hover { transform: translateY(-5px); }
+    .gov-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin: 0 auto 1rem;
+    }
+    .gov-card h5 { font-size: .95rem; font-weight: 700; margin-bottom: .4rem; }
+    .gov-card p  { font-size: .8rem; color: var(--gris-texto); margin: 0; line-height: 1.6; }
+
+    /* ── HORARIO ────────────────────────────────────── */
+    #horario { background: #fff; }
+    .schedule-timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .schedule-timeline::before {
+      content: '';
+      position: absolute;
+      left: .6rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--verde), var(--amarillo));
+    }
+    .schedule-item {
+      position: relative;
+      padding: .8rem 0 .8rem 1.2rem;
+    }
+    .schedule-item::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--verde);
+      position: absolute;
+      left: -.34rem;
+      top: 1.1rem;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 3px rgba(26,107,58,.2);
+    }
+    .schedule-item.descanso::before { background: var(--amarillo); }
+    .schedule-time {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: .9rem;
+      color: var(--verde);
+    }
+    .schedule-desc { font-size: .82rem; color: var(--gris-texto); }
+    .jornada-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gris-claro);
+      border-radius: 12px;
+      padding: .6rem 1rem;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--verde-oscuro);
+      margin: .3rem;
+    }
+    .jornada-badge i { color: var(--verde); }
+
+    /* ── INFO INSTITUCIONAL ─────────────────────────── */
+    #info { background: var(--verde-oscuro); }
+    .info-card {
+      background: rgba(255,255,255,.08);
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 1px solid rgba(255,255,255,.15);
+    }
+    .info-card h6 { color: var(--amarillo-claro); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1rem; }
+    .info-row { display: flex; gap: .75rem; margin-bottom: .75rem; }
+    .info-row i { color: var(--amarillo); width: 18px; flex-shrink: 0; margin-top: 2px; font-size: .85rem; }
+    .info-row span { color: rgba(255,255,255,.85); font-size: .85rem; line-height: 1.5; }
+
+    /* ── MATRÍCULAS ─────────────────────────────────── */
+    #matriculas { background: #fff; }
+    .tarifa-card {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,.08);
+      transition: transform .3s;
+    }
+    .tarifa-card:hover { transform: scale(1.02); }
+    .tarifa-header {
+      padding: 2rem 1.5rem 1.5rem;
+      text-align: center;
+    }
+    .tarifa-primary .tarifa-header   { background: var(--verde); color: #fff; }
+    .tarifa-secondary .tarifa-header { background: var(--amarillo); color: var(--verde-oscuro); }
+    .tarifa-icon { font-size: 2rem; margin-bottom: .5rem; }
+    .tarifa-nivel { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+    .tarifa-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 800; margin: .3rem 0; }
+    .tarifa-body { background: var(--gris-claro); padding: 1.5rem; }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .6rem 0;
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+    .price-row:last-child { border-bottom: none; }
+    .price-label { font-size: .85rem; color: var(--gris-texto); }
+    .price-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--verde);
+    }
+    .req-list { list-style: none; padding: 0; }
+    .req-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 5px 0;
+      font-size: .85rem;
+      color: var(--gris-texto);
+    }
+    .req-list li i { color: var(--verde); margin-top: 3px; flex-shrink: 0; }
+
+    /* ── CONTACTO ────────────────────────────────────── */
+    #contacto { background: var(--gris-claro); }
+    .contact-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,.06);
+      height: 100%;
+    }
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(26,107,58,.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--verde);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .contact-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--verde); margin-bottom: .2rem; }
+    .contact-text  { font-size: .88rem; color: var(--gris-texto); }
+    .form-control, .form-select {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: .6rem .9rem;
+      font-size: .88rem;
+      transition: border-color .2s;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--verde);
+      box-shadow: 0 0 0 3px rgba(26,107,58,.1);
+    }
+    .btn-send {
+      background: var(--verde);
+      color: #fff;
+      border: none;
+      padding: .75rem 2rem;
+      border-radius: 30px;
+      font-weight: 600;
+      width: 100%;
+      transition: all .2s;
+    }
+    .btn-send:hover { background: var(--verde-claro); transform: translateY(-1px); }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: #0d1a12;
+      color: rgba(255,255,255,.75);
+      padding: 3rem 0 1.5rem;
+    }
+    .footer-brand { color: #fff; font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; margin-bottom: .5rem; }
+    .footer-tagline { font-size: .8rem; color: rgba(255,255,255,.5); margin-bottom: 1.2rem; }
+    footer h6 { color: var(--amarillo-claro); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 1rem; }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    footer ul li { margin-bottom: .4rem; }
+    footer ul li a { color: rgba(255,255,255,.6); text-decoration: none; font-size: .83rem; transition: color .2s; }
+    footer ul li a:hover { color: var(--amarillo-claro); }
+    .footer-divider { border-color: rgba(255,255,255,.08); margin: 2rem 0 1rem; }
+    .footer-bottom { font-size: .78rem; color: rgba(255,255,255,.4); }
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.7);
+      text-decoration: none;
+      margin-right: .4rem;
+      transition: all .2s;
+      font-size: .9rem;
+    }
+    .social-btn:hover { background: var(--verde); color: #fff; }
+
+    /* ── SCROLL ANIMATIONS ──────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE TWEAKS ──────────────────────────── */
+    @media (max-width: 767px) {
+      .hero-stats { gap: 1rem; }
+      .stat-number { font-size: 1.4rem; }
+    }
+
+    /* ── BACK TO TOP ────────────────────────────────── */
+    #backToTop {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--verde);
+      color: #fff;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s, transform .3s;
+      z-index: 999;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(26,107,58,.4);
+    }
+    #backToTop.show { opacity: 1; pointer-events: all; }
+    #backToTop:hover { transform: scale(1.08); }
+  </style>
+  <script>
+  window.addEventListener('mouseover', initLandbot, { once: true });
+  window.addEventListener('touchstart', initLandbot, { once: true });
+  var myLandbot;
+  function initLandbot() {
+    if (!myLandbot) {
+      var s = document.createElement('script');
+      s.type = "module"
+      s.async = true;
+      s.addEventListener('load', function() {
+        var myLandbot = new Landbot.Livechat({
+          configUrl: 'https://storage.googleapis.com/landbot.online/v3/H-3398254-3AU0DN7J5LN2FPMP/index.json',
+        });
+      });
+      s.src = 'https://cdn.landbot.io/landbot-3/landbot-3.0.0.mjs';
+      var x = document.getElementsByTagName('script')[0];
+      x.parentNode.insertBefore(s, x);
+    }
+  }
+</script>
+</head>
+<body>
+
+<!-- ══════════════════════ NAVBAR ══════════════════════ -->
+<nav class="navbar navbar-expand-lg" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#inicio">
+      <div class="brand-logo"></div>
+      <div>
+        <div class="brand-text-main">Colegio Darío Arrieta Yépez</div>
+        <div class="brand-text-sub">San Juan Nepomuceno, Bolívar</div>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="#mision-vision">Institución</a></li>
+        <li class="nav-item"><a class="nav-link" href="#oferta">Oferta Educativa</a></li>
+        <li class="nav-item"><a class="nav-link" href="#proyectos">Proyectos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#evaluacion">Evaluación</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gobierno">Gobierno</a></li>
+        <li class="nav-item"><a class="nav-link" href="#matriculas">Matrículas</a></li>
+        <li class="nav-item"><a class="nav-link nav-cta" href="#contacto"><i class="fa fa-envelope me-1"></i>Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════ HERO ══════════════════════ -->
+<section id="inicio">
+  <div class="container position-relative" style="z-index:2">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-7">
+        <div class="hero-badge"><i class="fa fa-star me-1"></i>Desde 1985 · Excelencia Educativa</div>
+        <h1 class="hero-title">
+          Formando líderes con<br><span>valores, cultura</span><br>y progreso
+        </h1>
+        <p class="hero-subtitle">
+          Institución educativa privada de carácter cristiano-católico comprometida con la formación integral
+          de sus estudiantes en San Juan Nepomuceno, Bolívar.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number">+40</div>
+            <div class="stat-label">Años de historia</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">Pre–11°</div>
+            <div class="stat-label">Niveles educativos</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">4</div>
+            <div class="stat-label">Períodos académicos</div>
+          </div>
+        </div>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#matriculas" class="btn-hero-primary"><i class="fa fa-graduation-cap me-2"></i>Matrícula 2026</a>
+          <a href="#mision-vision" class="btn-hero-outline"><i class="fa fa-info-circle me-2"></i>Conoce más</a>
+        </div>
+      </div>
+      <div class="col-lg-5 hero-illustration">
+        <div class="hero-card-float">
+          <div class="shield-icon"></div>
+          <h4 style="color:#fff;font-size:1.1rem;margin-bottom:.4rem">Comunidad · Progreso · Cultura</h4>
+          <p style="color:rgba(255,255,255,.75);font-size:.82rem;">Nuestros valores fundamentales que guían cada paso de la formación integral.</p>
+          <div class="values-pills">
+            <span class="value-pill">Respeto</span>
+            <span class="value-pill">Honestidad</span>
+            <span class="value-pill">Solidaridad</span>
+            <span class="value-pill">Autonomía</span>
+            <span class="value-pill">Bilingüismo</span>
+            <span class="value-pill">Medio Ambiente</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ MISIÓN / VISIÓN ══════════════════════ -->
+<section id="mision-vision">
+  <div class="container">
+    <div class="text-center mb-5 fade-in">
+      <div class="section-label justify-content-center">Quiénes somos</div>
+      <h2 class="section-title">Nuestra <span>identidad institucional</span></h2>
+      <p class="text-muted" style="max-width:560px;margin:0 auto;font-size:.92rem;line-height:1.7">
+        El Colegio Darío Arrieta Yépez fue fundado el 4 de febrero de 1985 por el Lic. Roberto Arrieta Barrios,
+        ofreciendo educación desde Preescolar hasta grado Undécimo, calendario A.
+      </p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 fade-in">
+        <div class="mv-card mision">
+          <div class="mv-icon"><i class="fa fa-bullseye"></i></div>
+          <h4>Misión</h4>
+          <p>
+            Contribuir a la formación integral de personas ofreciendo educación de calidad, basados en
+            valores éticos, el cuidado del medio ambiente y en la filosofía de la mejora continua, para que
+            nuestros estudiantes solucionen los problemas de su quehacer diario y contribuyan
+            significativamente en la transformación de la sociedad.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in" style="transition-delay:.1s">
+        <div class="mv-card vision">
+          <div class="mv-icon"><i class="fa fa-eye"></i></div>
+          <h4>Visión</h4>
+          <p>
+            Ser reconocidos a nivel regional, nacional e internacional por nuestro plan de estudio
+            centrado en la conservación del medio ambiente, la sana convivencia y el desarrollo de
+            competencias con altos estándares de calidad. Meta aspiracional: categoría A+ del ICFES.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in" style="transition-delay:.2s">
+        <div class="mv-card valores">
+          <div class="mv-icon"><i class="fa fa-heart"></i></div>
+          <h4>Valores Institucionales</h4>
+          <ul class="valores-list">
+            <li>Comunidad · Progreso · Cultura</li>
+            <li>Responsabilidad y compromiso</li>
+            <li>Respeto a la diversidad</li>
+            <li>Tolerancia y solidaridad</li>
+            <li>Honestidad en todas sus formas</li>
+            <li>Cuidado del medio ambiente</li>
+            <li>Autonomía y liderazgo</li>
+            <li>Valores ético-cristiano-católicos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info básica -->
+    <div class="row g-3 mt-4">
+      <div class="col-6 col-md-3 fade-in">
+        <div class="text-center p-3 rounded-3" style="background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.05)">
+          <div style="font-size:1.6rem;color:var(--verde)"><i class="fa fa-map-marker-alt"></i></div>
+          <div class="fw-bold small mt-1">Ubicación</div>
+          <div style="font-size:.78rem;color:var(--gris-texto)">Barrio La Bodega, Calle 7 #9-100</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 fade-in" style="transition-delay:.05s">
+        <div class="text-center p-3 rounded-3" style="background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.05)">
+          <div style="font-size:1.6rem;color:var(--verde)"><i class="fa fa-calendar-alt"></i></div>
+          <div class="fw-bold small mt-1">Calendario</div>
+          <div style="font-size:.78rem;color:var(--gris-texto)">Calendario A · Jornada Única</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 fade-in" style="transition-delay:.1s">
+        <div class="text-center p-3 rounded-3" style="background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.05)">
+          <div style="font-size:1.6rem;color:var(--verde)"><i class="fa fa-id-card"></i></div>
+          <div class="fw-bold small mt-1">NIT</div>
+          <div style="font-size:.78rem;color:var(--gris-texto)">890.481.200-9</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 fade-in" style="transition-delay:.15s">
+        <div class="text-center p-3 rounded-3" style="background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.05)">
+          <div style="font-size:1.6rem;color:var(--verde)"><i class="fa fa-check-circle"></i></div>
+          <div class="fw-bold small mt-1">Resolución</div>
+          <div style="font-size:.78rem;color:var(--gris-texto)">N° 132 del 17/12/2004</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ OFERTA EDUCATIVA ══════════════════════ -->
+<section id="oferta">
+  <div class="container">
+    <div class="row align-items-end mb-5 fade-in">
+      <div class="col-md-7">
+        <div class="section-label">Niveles de formación</div>
+        <h2 class="section-title">Oferta <span>educativa</span></h2>
+        <p class="text-muted" style="font-size:.9rem;line-height:1.7;margin:0">
+          Brindamos formación integral desde Preescolar hasta Educación Media, con un currículo
+          constructivista-personalizado y énfasis en bilingüismo y medio ambiente.
+        </p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <!-- Preescolar -->
+      <div class="col-sm-6 col-xl-3 fade-in">
+        <div class="nivel-card">
+          <div class="nivel-header bg-preescolar">
+            <div class="nivel-icon"><i class="fa fa-child"></i></div>
+            <div>
+              <h5>Preescolar</h5>
+              <small>Pre-jardín · Jardín · Transición</small>
+            </div>
+          </div>
+          <div class="nivel-body">
+            <ul>
+              <li><i class="fa fa-circle"></i>Matemáticas (5h/sem)</li>
+              <li><i class="fa fa-circle"></i>Lengua Castellana (5h/sem)</li>
+              <li><i class="fa fa-circle"></i>Inglés (3h/sem)</li>
+              <li><i class="fa fa-circle"></i>Ciencias Naturales (2h/sem)</li>
+              <li><i class="fa fa-circle"></i>Educación Física (3h/sem)</li>
+              <li><i class="fa fa-circle"></i>Arte · Ética · Religión</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Primaria -->
+      <div class="col-sm-6 col-xl-3 fade-in" style="transition-delay:.1s">
+        <div class="nivel-card">
+          <div class="nivel-header bg-primaria">
+            <div class="nivel-icon"><i class="fa fa-book-open"></i></div>
+            <div>
+              <h5>Básica Primaria</h5>
+              <small>Grados 1° al 5°</small>
+            </div>
+          </div>
+          <div class="nivel-body">
+            <ul>
+              <li><i class="fa fa-circle"></i>Aritmética (5h) + Geometría (1h)</li>
+              <li><i class="fa fa-circle"></i>Lengua Castellana (6h/sem)</li>
+              <li><i class="fa fa-circle"></i>Inglés (3h/sem)</li>
+              <li><i class="fa fa-circle"></i>Ciencias Naturales (5h+2h)</li>
+              <li><i class="fa fa-circle"></i>Ciencias Sociales – Historia</li>
+              <li><i class="fa fa-circle"></i>Informática · Arte · Ética</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Secundaria -->
+      <div class="col-sm-6 col-xl-3 fade-in" style="transition-delay:.2s">
+        <div class="nivel-card">
+          <div class="nivel-header bg-secundaria">
+            <div class="nivel-icon"><i class="fa fa-flask"></i></div>
+            <div>
+              <h5>Básica Secundaria</h5>
+              <small>Grados 6° al 9°</small>
+            </div>
+          </div>
+          <div class="nivel-body">
+            <ul>
+              <li><i class="fa fa-circle"></i>Matemáticas (5h + Estadística 1h)</li>
+              <li><i class="fa fa-circle"></i>Lengua Castellana (6h/sem)</li>
+              <li><i class="fa fa-circle"></i>Inglés (4h/sem)</li>
+              <li><i class="fa fa-circle"></i>Biología · Física · Química</li>
+              <li><i class="fa fa-circle"></i>Geografía e Historia</li>
+              <li><i class="fa fa-circle"></i>Filosofía (desde 9°)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Media -->
+      <div class="col-sm-6 col-xl-3 fade-in" style="transition-delay:.3s">
+        <div class="nivel-card">
+          <div class="nivel-header bg-media">
+            <div class="nivel-icon"><i class="fa fa-graduation-cap"></i></div>
+            <div>
+              <h5>Educación Media</h5>
+              <small>Grados 10° y 11°</small>
+            </div>
+          </div>
+          <div class="nivel-body">
+            <ul>
+              <li><i class="fa fa-circle"></i>Trigonometría y Cálculo</li>
+              <li><i class="fa fa-circle"></i>Química y Física avanzadas</li>
+              <li><i class="fa fa-circle"></i>Filosofía (2h/sem)</li>
+              <li><i class="fa fa-circle"></i>Inglés (4h/sem)</li>
+              <li><i class="fa fa-circle"></i>Ciencias Económicas y Políticas</li>
+              <li><i class="fa fa-circle"></i>Orientación Vocacional</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modelo pedagógico -->
+    <div class="row mt-5 fade-in">
+      <div class="col-12">
+        <div class="p-4 rounded-3" style="background:var(--gris-claro);border-left:4px solid var(--verde)">
+          <div class="row align-items-center g-3">
+            <div class="col-md-2 text-center">
+              <i class="fa fa-brain" style="font-size:2.5rem;color:var(--verde)"></i>
+            </div>
+            <div class="col-md-10">
+              <h5 style="font-weight:700;margin-bottom:.4rem">Modelo Pedagógico Constructivista–Personalizado</h5>
+              <p style="font-size:.85rem;color:var(--gris-texto);margin:0;line-height:1.7">
+                Enfoque socio-humanístico, cultural y ambientalista con énfasis en inglés.
+                Basado en los pilares UNESCO: <strong>saber, hacer, convivir, ver y aprender</strong>.
+                Competencias alineadas con los Estándares Básicos del MEN y los Derechos Básicos de Aprendizaje (DBA).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ PROYECTOS ══════════════════════ -->
+<section id="proyectos">
+  <div class="container">
+    <div class="text-center mb-5 fade-in">
+      <div class="section-label justify-content-center">Más allá del aula</div>
+      <h2 class="section-title">Proyectos <span>institucionales</span></h2>
+      <p class="text-muted" style="max-width:520px;margin:0 auto;font-size:.9rem;line-height:1.7">
+        Actividades planificadas que contribuyen a la formación integral, brindando experiencias
+        que fortalecen el desarrollo humano en todas sus dimensiones.
+      </p>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3 fade-in">
+        <div class="proyecto-card">
+          <div class="proyecto-icon">🌿</div>
+          <h5>Servicio Social Obligatorio</h5>
+          <p>Grado 9°. Actividades ecológicas en parques del municipio: podas, siembras y arreglo. 80 horas mínimo. Requisito para el grado de Bachiller.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in" style="transition-delay:.05s">
+        <div class="proyecto-card">
+          <div class="proyecto-icon">✝️</div>
+          <h5>Proyecto de Valores</h5>
+          <p>Reflexión personal y grupal sobre valores cristiano-católicos. Oración diaria, valor mensual, primera comunión y Mes Mariano en mayo.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in" style="transition-delay:.1s">
+        <div class="proyecto-card">
+          <div class="proyecto-icon">🎓</div>
+          <h5>Orientación Vocacional</h5>
+          <p>Exclusivo para 11°. Autoconocimiento, toma de decisiones y orientación universitaria. Prepara a los estudiantes para su desarrollo profesional.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in" style="transition-delay:.15s">
+        <div class="proyecto-card">
+          <div class="proyecto-icon">🏛️</div>
+          <h5>Historia de San Juan</h5>
+          <p>Conocimiento de la historia del municipio mediante talleres, álbumes, carteleras y actividades lúdicas que desarrollan sentido de pertenencia.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in" style="transition-delay:.2s">
+        <div class="proyecto-card">
+          <div class="proyecto-icon">🌍</div>
+          <h5>Proyecto de Medio Ambiente</h5>
+          <p>Sensibilización ecológica. Actividades en el arroyo El Rastro. Análisis crítico de problemas ambientales y estrategias propositivas.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in" style="transition-delay:.25s">
+        <div class="proyecto-card">
+          <div class="proyecto-icon">🗳️</div>
+          <h5>Proyecto de Democracia</h5>
+          <p>Formación en liderazgo y Constitución Política. Gobierno Escolar activo: personero, representantes de curso y elecciones democráticas.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in" style="transition-delay:.3s">
+        <div class="proyecto-card">
+          <div class="proyecto-icon">🗺️</div>
+          <h5>Proyecto de Vida</h5>
+          <p>Herramientas para diseñar un proyecto de vida acorde a la realidad personal. Autogestión, autoconocimiento y reflexión grupal.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in" style="transition-delay:.35s">
+        <div class="proyecto-card">
+          <div class="proyecto-icon">🇬🇧</div>
+          <h5>Proyecto de Inglés</h5>
+          <p>Cultura del bilingüismo. Día de Inglés, planeación por competencias e inmersión lingüística. Festival de Inglés con concursos y dramas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ CONVIVENCIA ══════════════════════ -->
+<section id="convivencia">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5 fade-in">
+        <div class="section-label" style="color:var(--amarillo-claro)"><span style="background:var(--amarillo)"></span>Manual de Convivencia</div>
+        <h2 class="conv-title">Convivencia <span>escolar</span> y bienestar</h2>
+        <p class="conv-lead">
+          El Colegio adopta la Ley 1620 de Convivencia Escolar. El diálogo orientado al
+          entendimiento mutuo es nuestro principal vehículo para la formación integral.
+        </p>
+        <div class="d-flex flex-column gap-3">
+          <div class="d-flex gap-3 align-items-start">
+            <div style="width:40px;height:40px;background:rgba(245,166,35,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--amarillo-claro)">
+              <i class="fa fa-route"></i>
+            </div>
+            <div>
+              <div style="color:#fff;font-weight:600;font-size:.88rem">Ruta de Atención Integral</div>
+              <div style="color:rgba(255,255,255,.65);font-size:.8rem;line-height:1.6">Componentes de promoción, prevención, atención y seguimiento para toda la comunidad educativa.</div>
+            </div>
+          </div>
+          <div class="d-flex gap-3 align-items-start">
+            <div style="width:40px;height:40px;background:rgba(245,166,35,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--amarillo-claro)">
+              <i class="fa fa-users"></i>
+            </div>
+            <div>
+              <div style="color:#fff;font-weight:600;font-size:.88rem">Comité de Convivencia Escolar</div>
+              <div style="color:rgba(255,255,255,.65);font-size:.8rem;line-height:1.6">Presidido por el Rector, integrado por personero, psico-orientador, coordinador, padres y estudiantes.</div>
+            </div>
+          </div>
+          <div class="d-flex gap-3 align-items-start">
+            <div style="width:40px;height:40px;background:rgba(245,166,35,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--amarillo-claro)">
+              <i class="fa fa-balance-scale"></i>
+            </div>
+            <div>
+              <div style="color:#fff;font-weight:600;font-size:.88rem">Debido Proceso</div>
+              <div style="color:rgba(255,255,255,.65);font-size:.8rem;line-height:1.6">Siempre garantizado. Se respeta el conducto regular y el derecho a la defensa en todas las situaciones.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 fade-in" style="transition-delay:.1s">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="conv-card">
+              <div class="conv-card-icon"><i class="fa fa-exclamation-circle"></i></div>
+              <h5>Faltas Leves (Tipo I)</h5>
+              <p>Situaciones que no atentan contra la integridad. Se corrigen con diálogo reflexivo y anotación en el observador.</p>
+              <span class="falta-badge falta-leve">Tipo I</span>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="conv-card">
+              <div class="conv-card-icon"><i class="fa fa-exclamation-triangle"></i></div>
+              <h5>Faltas Graves (Tipo II)</h5>
+              <p>Agresión física, verbal, gestual, relacional o electrónica. Acoso escolar (bullying). Se requiere firma de compromiso.</p>
+              <span class="falta-badge falta-grave">Tipo II</span>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="conv-card">
+              <div class="conv-card-icon"><i class="fa fa-ban"></i></div>
+              <h5>Faltas Gravísimas (Tipo III)</h5>
+              <p>Consumo/porte de SPA, delitos penales, violencia sexual. Pueden llevar a matrícula condicional o cancelación.</p>
+              <span class="falta-badge falta-gravisima">Tipo III</span>
+            </div>
+          </div>
+          <div class="col-12 mt-2">
+            <div class="conv-card">
+              <h5><i class="fa fa-sitemap me-2" style="color:var(--amarillo-claro)"></i>Conducto Regular</h5>
+              <div class="d-flex flex-wrap gap-2 mt-2">
+                <span style="background:rgba(255,255,255,.1);border-radius:20px;padding:3px 12px;font-size:.75rem;color:rgba(255,255,255,.85)">1. Personas en conflicto</span>
+                <span style="color:rgba(255,255,255,.4);font-size:.8rem">→</span>
+                <span style="background:rgba(255,255,255,.1);border-radius:20px;padding:3px 12px;font-size:.75rem;color:rgba(255,255,255,.85)">2. Profesor/a</span>
+                <span style="color:rgba(255,255,255,.4);font-size:.8rem">→</span>
+                <span style="background:rgba(255,255,255,.1);border-radius:20px;padding:3px 12px;font-size:.75rem;color:rgba(255,255,255,.85)">3. Director de Grupo</span>
+                <span style="color:rgba(255,255,255,.4);font-size:.8rem">→</span>
+                <span style="background:rgba(255,255,255,.1);border-radius:20px;padding:3px 12px;font-size:.75rem;color:rgba(255,255,255,.85)">4. Coordinación</span>
+                <span style="color:rgba(255,255,255,.4);font-size:.8rem">→</span>
+                <span style="background:rgba(255,255,255,.1);border-radius:20px;padding:3px 12px;font-size:.75rem;color:rgba(255,255,255,.85)">5. Psicología</span>
+                <span style="color:rgba(255,255,255,.4);font-size:.8rem">→</span>
+                <span style="background:rgba(255,255,255,.1);border-radius:20px;padding:3px 12px;font-size:.75rem;color:rgba(255,255,255,.85)">6. Rectoría</span>
+                <span style="color:rgba(255,255,255,.4);font-size:.8rem">→</span>
+                <span style="background:rgba(255,255,255,.1);border-radius:20px;padding:3px 12px;font-size:.75rem;color:rgba(255,255,255,.85)">7. Comité Convivencia</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ EVALUACIÓN ══════════════════════ -->
+<section id="evaluacion">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-6 fade-in">
+        <div class="section-label">Sistema de evaluación</div>
+        <h2 class="section-title">Evaluación <span>integral</span></h2>
+        <p class="text-muted" style="font-size:.9rem;line-height:1.7;margin-bottom:1.5rem">
+          Proceso continuo, cualitativo y cuantitativo que valora el desarrollo de los estudiantes
+          en todas las dimensiones de su formación. Regido por el Decreto 1290 de 2009.
+        </p>
+        <div class="superior escala-item">
+          <div class="escala-bullet"></div>
+          <div>
+            <h6>Superior</h6>
+            <p>Nivel sobresaliente de apropiación y aplicación de los desempeños propuestos.</p>
+          </div>
+          <div class="escala-rango">4.6 – 5.0</div>
+        </div>
+        <div class="alto escala-item">
+          <div class="escala-bullet"></div>
+          <div>
+            <h6>Alto</h6>
+            <p>Nivel adecuado y esperado para los estudiantes del colegio en todas las áreas.</p>
+          </div>
+          <div class="escala-rango">4.0 – 4.5</div>
+        </div>
+        <div class="basico escala-item">
+          <div class="escala-bullet"></div>
+          <div>
+            <h6>Básico</h6>
+            <p>Evidencia el nivel mínimo requerido de apropiación en las áreas y asignaturas.</p>
+          </div>
+          <div class="escala-rango">3.0 – 3.9</div>
+        </div>
+        <div class="bajo escala-item">
+          <div class="escala-bullet"></div>
+          <div>
+            <h6>Bajo</h6>
+            <p>Presenta dificultades para alcanzar el nivel requerido de apropiación y aplicación.</p>
+          </div>
+          <div class="escala-rango">1.0 – 2.9</div>
+        </div>
+      </div>
+      <div class="col-lg-6 fade-in" style="transition-delay:.15s">
+        <div class="row g-3 mb-4">
+          <div class="col-6">
+            <div class="period-box">
+              <div class="period-num">4</div>
+              <div class="period-label">Períodos académicos anuales de ~13 semanas cada uno</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="period-box">
+              <div class="period-num">3</div>
+              <div class="period-label">Saberes evaluados: Saber · Saber Hacer · Saber Ser</div>
+            </div>
+          </div>
+        </div>
+        <div style="background:var(--gris-claro);border-radius:18px;padding:1.5rem">
+          <h5 style="font-weight:700;margin-bottom:1rem;font-size:.95rem">Proceso de evaluación y recuperación</h5>
+          <div class="d-flex flex-column gap-3">
+            <div class="d-flex gap-3">
+              <div style="width:32px;height:32px;background:var(--verde);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;flex-shrink:0;font-weight:700">1</div>
+              <div style="font-size:.82rem;color:var(--gris-texto)"><strong style="color:var(--negro)">Evaluación continua</strong> — quices, trabajos, exposiciones, nota actitudinal y Pre-ICFES en cada período.</div>
+            </div>
+            <div class="d-flex gap-3">
+              <div style="width:32px;height:32px;background:var(--verde);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;flex-shrink:0;font-weight:700">2</div>
+              <div style="font-size:.82rem;color:var(--gris-texto)"><strong style="color:var(--negro)">Recuperación</strong> — en la primera semana del corte siguiente para desempeños BAJO; la nota obtenida reemplaza la anterior.</div>
+            </div>
+            <div class="d-flex gap-3">
+              <div style="width:32px;height:32px;background:var(--verde);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;flex-shrink:0;font-weight:700">3</div>
+              <div style="font-size:.82rem;color:var(--gris-texto)"><strong style="color:var(--negro)">Nivelación</strong> — para estudiantes con máximo 2 áreas en bajo al finalizar el año. En 3 o más áreas bajas, no hay nivelación.</div>
+            </div>
+            <div class="d-flex gap-3">
+              <div style="width:32px;height:32px;background:var(--amarillo);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--verde-oscuro);font-size:.8rem;flex-shrink:0;font-weight:700">✓</div>
+              <div style="font-size:.82rem;color:var(--gris-texto)"><strong style="color:var(--negro)">Promoción anticipada</strong> — posible al finalizar el 1° período con desempeño Superior en todas las áreas (hasta grado 10°).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ GOBIERNO ESCOLAR ══════════════════════ -->
+<section id="gobierno">
+  <div class="container">
+    <div class="text-center mb-5 fade-in">
+      <div class="section-label justify-content-center">Participación democrática</div>
+      <h2 class="section-title">Gobierno <span>escolar</span></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3 fade-in">
+        <div class="gov-card">
+          <div class="gov-avatar" style="background:rgba(26,107,58,.12);color:var(--verde)"><i class="fa fa-university"></i></div>
+          <h5>Consejo Directivo</h5>
+          <p>Presidido por el Rector. Integrado por representantes de estudiantes, padres, docentes de primaria y bachillerato y coordinadores.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in" style="transition-delay:.1s">
+        <div class="gov-card">
+          <div class="gov-avatar" style="background:rgba(245,166,35,.12);color:var(--amarillo)"><i class="fa fa-chalkboard-teacher"></i></div>
+          <h5>Consejo Académico</h5>
+          <p>Asesor del Coordinador Académico. Revisa el PEI, planes de estudio, metodologías y criterios de evaluación y promoción.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in" style="transition-delay:.2s">
+        <div class="gov-card">
+          <div class="gov-avatar" style="background:rgba(59,130,246,.12);color:#3b82f6"><i class="fa fa-users"></i></div>
+          <h5>Consejo de Estudiantes</h5>
+          <p>Máximo órgano estudiantil. Un vocero por grado desde 3° hasta 11°. Elegidos en los primeros 30 días del calendario escolar.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in" style="transition-delay:.3s">
+        <div class="gov-card">
+          <div class="gov-avatar" style="background:rgba(239,68,68,.12);color:#ef4444"><i class="fa fa-bullhorn"></i></div>
+          <h5>Personero Estudiantil</h5>
+          <p>Estudiante de 11° que promueve deberes y derechos. Recibe quejas, presenta peticiones y vela por los derechos de todos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ HORARIO ══════════════════════ -->
+<section id="horario" style="background:#fff">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5 fade-in">
+        <div class="section-label">Organización del tiempo</div>
+        <h2 class="section-title">Jornada <span>escolar</span></h2>
+        <p class="text-muted" style="font-size:.9rem;line-height:1.7;margin-bottom:1.5rem">
+          El Colegio implementó la Jornada Única desde febrero de 2016 para mejorar las pruebas SABER
+          y la calidad educativa. 5 días a la semana de lunes a viernes.
+        </p>
+        <div class="schedule-timeline">
+          <div class="schedule-item">
+            <div class="schedule-time">7:00 – 8:00</div>
+            <div class="schedule-desc">Primera hora de clase</div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">8:00 – 9:00</div>
+            <div class="schedule-desc">Segunda hora de clase</div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">9:00 – 10:00</div>
+            <div class="schedule-desc">Tercera hora de clase</div>
+          </div>
+          <div class="schedule-item descanso">
+            <div class="schedule-time" style="color:var(--amarillo)">10:00 – 10:30</div>
+            <div class="schedule-desc">☕ Descanso y merienda</div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">10:30 – 11:30</div>
+            <div class="schedule-desc">Cuarta hora de clase</div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">11:30 – 12:30</div>
+            <div class="schedule-desc">Quinta hora de clase</div>
+          </div>
+          <div class="schedule-item descanso">
+            <div class="schedule-time" style="color:var(--amarillo)">12:30 – 1:00</div>
+            <div class="schedule-desc">🍽️ Almuerzo (Jornada Única)</div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">1:00 – 2:00</div>
+            <div class="schedule-desc">Sexta hora de clase</div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">2:00 – 3:00</div>
+            <div class="schedule-desc">Séptima hora de clase</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 fade-in" style="transition-delay:.1s">
+        <h5 style="font-weight:700;margin-bottom:1.2rem">Horario de ingreso por nivel</h5>
+        <div class="row g-3 mb-4">
+          <div class="col-sm-4">
+            <div style="background:linear-gradient(135deg,#e91e8c,#c2185b);border-radius:14px;padding:1.2rem;color:#fff;text-align:center">
+              <i class="fa fa-child" style="font-size:1.4rem;margin-bottom:.5rem;opacity:.9"></i>
+              <div style="font-weight:700;font-size:.85rem">Preescolar</div>
+              <div style="font-size:1.1rem;font-weight:900;margin:.3rem 0">7:00 am</div>
+              <div style="font-size:.72rem;opacity:.8">Salida: 12:00 pm</div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div style="background:linear-gradient(135deg,#1976d2,#1565c0);border-radius:14px;padding:1.2rem;color:#fff;text-align:center">
+              <i class="fa fa-book" style="font-size:1.4rem;margin-bottom:.5rem;opacity:.9"></i>
+              <div style="font-weight:700;font-size:.85rem">Primaria</div>
+              <div style="font-size:1.1rem;font-weight:900;margin:.3rem 0">6:30 am</div>
+              <div style="font-size:.72rem;opacity:.8">Salida: 12:30 pm</div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div style="background:linear-gradient(135deg,var(--verde),var(--verde-oscuro));border-radius:14px;padding:1.2rem;color:#fff;text-align:center">
+              <i class="fa fa-graduation-cap" style="font-size:1.4rem;margin-bottom:.5rem;opacity:.9"></i>
+              <div style="font-weight:700;font-size:.85rem">Secundaria & Media</div>
+              <div style="font-size:1.1rem;font-weight:900;margin:.3rem 0">6:30 am</div>
+              <div style="font-size:.72rem;opacity:.8">Salida: 1:00 pm</div>
+            </div>
+          </div>
+        </div>
+        <h5 style="font-weight:700;margin-bottom:1rem">Servicios complementarios</h5>
+        <div class="d-flex flex-wrap">
+          <span class="jornada-badge"><i class="fa fa-book"></i> Biblioteca</span>
+          <span class="jornada-badge"><i class="fa fa-desktop"></i> Salas de Informática</span>
+          <span class="jornada-badge"><i class="fa fa-wifi"></i> Sala de Internet</span>
+          <span class="jornada-badge"><i class="fa fa-user-md"></i> Psicoorientación</span>
+          <span class="jornada-badge"><i class="fa fa-store"></i> Tienda Escolar</span>
+          <span class="jornada-badge"><i class="fa fa-futbol"></i> Parque Infantil</span>
+          <span class="jornada-badge"><i class="fa fa-museum"></i> Museo del Colegio</span>
+          <span class="jornada-badge"><i class="fa fa-utensils"></i> Comedor Jornada Única</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ INFO INSTITUCIONAL ══════════════════════ -->
+<section id="info">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4 fade-in">
+        <div class="info-card">
+          <h6><i class="fa fa-building me-2"></i>Datos Institucionales</h6>
+          <div class="info-row"><i class="fa fa-id-badge"></i><span>NIT: 890.481.200-9</span></div>
+          <div class="info-row"><i class="fa fa-database"></i><span>Código DANE: 313657000653</span></div>
+          <div class="info-row"><i class="fa fa-certificate"></i><span>Resolución N° 132 del 17/12/2004</span></div>
+          <div class="info-row"><i class="fa fa-user-tie"></i><span>Representante Legal: Lic. Roberto Arrieta Barrios</span></div>
+          <div class="info-row"><i class="fa fa-cross"></i><span>Institución privada, confesionalmente cristiana católica</span></div>
+          <div class="info-row"><i class="fa fa-calendar"></i><span>Calendario A · Jornada Única</span></div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in" style="transition-delay:.1s">
+        <div class="info-card">
+          <h6><i class="fa fa-map-marker-alt me-2"></i>Ubicación y Contacto</h6>
+          <div class="info-row"><i class="fa fa-map-marker-alt"></i><span>Barrio La Bodega, Calle 7 N° 9-100<br>San Juan Nepomuceno, Bolívar</span></div>
+          <div class="info-row"><i class="fa fa-phone"></i><span>Cel: 3145127944</span></div>
+          <div class="info-row"><i class="fa fa-envelope"></i><span>colegiodarioarrieta@gmail.com</span></div>
+          <div class="info-row"><i class="fa fa-facebook"></i><span>Facebook: Colegio Darío Arrieta Yépez</span></div>
+          <div class="info-row"><i class="fa fa-clock"></i><span>Atención: Lunes a Viernes 7:00 am – 3:00 pm</span></div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in" style="transition-delay:.2s">
+        <div class="info-card">
+          <h6><i class="fa fa-trophy me-2"></i>Reconocimientos y Logros</h6>
+          <div class="info-row"><i class="fa fa-star"></i><span>Más de 40 años formando líderes en San Juan Nepomuceno</span></div>
+          <div class="info-row"><i class="fa fa-award"></i><span>Meta: Categoría A+ en pruebas SABER 11 (ICFES)</span></div>
+          <div class="info-row"><i class="fa fa-leaf"></i><span>Reconocidos por énfasis en conservación del medio ambiente</span></div>
+          <div class="info-row"><i class="fa fa-globe"></i><span>Proyecto de bilingüismo con énfasis en inglés</span></div>
+          <div class="info-row"><i class="fa fa-handshake"></i><span>Articulación con entidades municipales para Servicio Social</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ MATRÍCULAS ══════════════════════ -->
+<section id="matriculas">
+  <div class="container">
+    <div class="text-center mb-5 fade-in">
+      <div class="section-label justify-content-center">Año lectivo 2026</div>
+      <h2 class="section-title">Proceso de <span>matrícula</span></h2>
+      <p class="text-muted" style="max-width:500px;margin:0 auto;font-size:.9rem;line-height:1.7">
+        Asegura el cupo de tu hijo. Los valores corresponden a la vigencia aprobada por el Consejo Directivo.
+      </p>
+    </div>
+    <div class="row justify-content-center g-4 mb-5">
+      <div class="col-sm-10 col-md-5 col-lg-4 fade-in">
+        <div class="tarifa-card tarifa-primary">
+          <div class="tarifa-header">
+            <div class="tarifa-icon">👶📚</div>
+            <div class="tarifa-nivel">Nivel</div>
+            <div class="tarifa-name">Preescolar &<br>Básica Primaria</div>
+          </div>
+          <div class="tarifa-body">
+            <div class="price-row">
+              <span class="price-label">Matrícula</span>
+              <span class="price-value">$175.000</span>
+            </div>
+            <div class="price-row">
+              <span class="price-label">Pensión mensual</span>
+              <span class="price-value">$175.000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-10 col-md-5 col-lg-4 fade-in" style="transition-delay:.1s">
+        <div class="tarifa-card tarifa-secondary">
+          <div class="tarifa-header">
+            <div class="tarifa-icon">🎓🔬</div>
+            <div class="tarifa-nivel">Nivel</div>
+            <div class="tarifa-name">Básica Secundaria<br>& Educación Media</div>
+          </div>
+          <div class="tarifa-body">
+            <div class="price-row">
+              <span class="price-label">Matrícula</span>
+              <span class="price-value">$210.000</span>
+            </div>
+            <div class="price-row">
+              <span class="price-label">Pensión mensual</span>
+              <span class="price-value">$210.000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 fade-in">
+        <h5 style="font-weight:700;margin-bottom:1rem">Requisitos para la matrícula</h5>
+        <ul class="req-list">
+          <li><i class="fa fa-check-circle"></i>Registro Civil de nacimiento / documento de identidad</li>
+          <li><i class="fa fa-check-circle"></i>Boletines académicos o certificados de notas del año anterior</li>
+          <li><i class="fa fa-check-circle"></i>Certificado médico de aptitud (vigencia máx. 15 días) y vacunas</li>
+          <li><i class="fa fa-check-circle"></i>2 fotos recientes tamaño carnet</li>
+          <li><i class="fa fa-check-circle"></i>Paz y salvo del establecimiento anterior (estudiantes nuevos)</li>
+          <li><i class="fa fa-check-circle"></i>Recibos de pago de matrícula y derechos académicos</li>
+          <li><i class="fa fa-check-circle"></i>Firma del acta de matrícula por padres/acudiente y estudiante</li>
+        </ul>
+      </div>
+      <div class="col-md-6 fade-in" style="transition-delay:.1s">
+        <h5 style="font-weight:700;margin-bottom:1rem">Requisitos para el Grado de Bachiller</h5>
+        <ul class="req-list">
+          <li><i class="fa fa-check-circle"></i>Haber aprobado todos los grados de Básica y Media</li>
+          <li><i class="fa fa-check-circle"></i>Cancelar los costos de derechos de grado</li>
+          <li><i class="fa fa-check-circle"></i>Estar a paz y salvo con todas las obligaciones del colegio</li>
+          <li><i class="fa fa-check-circle"></i>Cumplir satisfactoriamente el Servicio Social Obligatorio (80h)</li>
+        </ul>
+        <div class="mt-3 p-3 rounded-3" style="background:rgba(26,107,58,.07);border-left:4px solid var(--verde)">
+          <p style="font-size:.82rem;color:var(--gris-texto);margin:0;line-height:1.6">
+            <strong>Nota:</strong> Los costos son ajustados anualmente conforme al índice de inflación y/o resolución
+            del Gobierno Nacional (régimen de libertad regulada).
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ CONTACTO ══════════════════════ -->
+<section id="contacto">
+  <div class="container">
+    <div class="text-center mb-5 fade-in">
+      <div class="section-label justify-content-center">Estamos para ti</div>
+      <h2 class="section-title">Contáctanos</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-5 fade-in">
+        <div class="contact-card">
+          <h5 style="font-weight:700;margin-bottom:1.5rem">Información de contacto</h5>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fa fa-map-marker-alt"></i></div>
+            <div>
+              <div class="contact-label">Dirección</div>
+              <div class="contact-text">Barrio La Bodega, Calle 7 N° 9-100<br>San Juan Nepomuceno, Bolívar, Colombia</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fa fa-phone"></i></div>
+            <div>
+              <div class="contact-label">Teléfono / WhatsApp</div>
+              <div class="contact-text">+57 314 512 7944</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fa fa-envelope"></i></div>
+            <div>
+              <div class="contact-label">Correo Electrónico</div>
+              <div class="contact-text">colegiodarioarrieta@gmail.com</div>
+            </div>
+          </div>
+          <div class="contact-item" style="margin-bottom:0">
+            <div class="contact-icon"><i class="fa fa-clock"></i></div>
+            <div>
+              <div class="contact-label">Horario de Atención</div>
+              <div class="contact-text">Lunes a Viernes: 7:00 am – 3:00 pm</div>
+            </div>
+          </div>
+          <hr style="margin:1.5rem 0">
+          <div style="background:var(--gris-claro);border-radius:14px;padding:1rem;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem">
+            <i class="fa fa-map-marked-alt" style="font-size:2rem;color:var(--verde)"></i>
+            <span style="font-size:.8rem;color:var(--gris-texto);text-align:center">San Juan Nepomuceno, Bolívar<br>Barrio La Bodega, Calle 7 #9-100</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 fade-in" style="transition-delay:.1s">
+        <div class="contact-card">
+          <h5 style="font-weight:700;margin-bottom:1.5rem">Envíanos un mensaje</h5>
+          <form>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label" style="font-size:.82rem;font-weight:600">Nombre completo</label>
+                <input type="text" class="form-control" placeholder="Tu nombre" />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" style="font-size:.82rem;font-weight:600">Correo electrónico</label>
+                <input type="email" class="form-control" placeholder="correo@ejemplo.com" />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" style="font-size:.82rem;font-weight:600">Teléfono</label>
+                <input type="tel" class="form-control" placeholder="+57 300 000 0000" />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" style="font-size:.82rem;font-weight:600">Asunto</label>
+                <select class="form-select">
+                  <option value="">Selecciona...</option>
+                  <option>Información sobre matrículas</option>
+                  <option>Información académica</option>
+                  <option>Servicio Social</option>
+                  <option>Convivencia escolar</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label" style="font-size:.82rem;font-weight:600">Mensaje</label>
+                <textarea class="form-control" rows="4" placeholder="Escribe tu mensaje aquí..."></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn-send">
+                  <i class="fa fa-paper-plane me-2"></i>Enviar mensaje
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">Colegio Darío Arrieta Yépez</div>
+        <div class="footer-tagline">Comunidad · Progreso · Cultura</div>
+        <p style="font-size:.82rem;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:1rem">
+          Más de 40 años formando personas íntegras con valores, conocimiento y amor por la vida y el planeta.
+        </p>
+        <div>
+          <a href="#" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="mailto:colegiodarioarrieta@gmail.com" class="social-btn" title="Email"><i class="fa fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Institución</h6>
+        <ul>
+          <li><a href="#mision-vision">Misión y Visión</a></li>
+          <li><a href="#oferta">Oferta Educativa</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#gobierno">Gobierno Escolar</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Académico</h6>
+        <ul>
+          <li><a href="#evaluacion">Sistema de Evaluación</a></li>
+          <li><a href="#horario">Horario Escolar</a></li>
+          <li><a href="#matriculas">Matrículas 2026</a></li>
+          <li><a href="#convivencia">Convivencia</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6>Contacto</h6>
+        <div style="display:flex;flex-direction:column;gap:.5rem">
+          <div style="display:flex;gap:.6rem;font-size:.8rem"><i class="fa fa-map-marker-alt" style="color:var(--amarillo);margin-top:2px;width:16px"></i><span style="color:rgba(255,255,255,.6)">Calle 7 N° 9-100, La Bodega, San Juan Nepomuceno, Bolívar</span></div>
+          <div style="display:flex;gap:.6rem;font-size:.8rem"><i class="fa fa-phone" style="color:var(--amarillo);margin-top:2px;width:16px"></i><span style="color:rgba(255,255,255,.6)">+57 314 512 7944</span></div>
+          <div style="display:flex;gap:.6rem;font-size:.8rem"><i class="fa fa-envelope" style="color:var(--amarillo);margin-top:2px;width:16px"></i><span style="color:rgba(255,255,255,.6)">colegiodarioarrieta@gmail.com</span></div>
+        </div>
+        <div class="mt-3 p-2 rounded-3" style="background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.2)">
+          <div style="font-size:.75rem;color:var(--amarillo-claro);font-weight:700;margin-bottom:.2rem">¿Listo para matricularte?</div>
+          <div style="font-size:.78rem;color:rgba(255,255,255,.7)">Comunícate ahora y asegura el cupo para 2026.</div>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-divider" />
+    <div class="row align-items-center">
+      <div class="col-md-7">
+        <div class="footer-bottom">© 2026 Colegio Darío Arrieta Yépez · San Juan Nepomuceno, Bolívar · NIT 890.481.200-9 · DANE 313657000653</div>
+      </div>
+      <div class="col-md-5 text-md-end">
+        <div class="footer-bottom">Resolución de Aprobación N° 132 del 17/12/2004 – MEN</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fa fa-arrow-up"></i>
+</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Fade-in on scroll
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  fadeEls.forEach(el => observer.observe(el));
+
+  // Back to top
+  const btn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('show', window.scrollY > 400);
+  });
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) cur = s.id;
+    });
+    navLinks.forEach(l => {
+      l.classList.toggle('active', l.getAttribute('href') === '#' + cur);
+    });
+  });
+
+  // Prevent form default
+  document.querySelector('form').addEventListener('submit', e => {
+    e.preventDefault();
+    alert('¡Mensaje enviado! Nos pondremos en contacto contigo pronto.');
+    e.target.reset();
+  });
+</script>
+</body>
+</html>
